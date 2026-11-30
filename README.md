@@ -28,52 +28,52 @@ A base de código isola completamente as regras de negócio (`domain`) e os flux
 
 ```text
 .
-├── .env.example                                   # Variáveis de ambiente documentadas (OPENAI_API_KEY, Postgres)
-├── compose.yml                                    # PostgreSQL 17 Alpine com healthcheck e volume persistente
-├── Dockerfile                                     # Build multi-stage (JDK 25 -> JRE 25 Alpine não-root)
-├── enunciado.md                                   # Transcrição do desafio da DIO e resumo da solução
-├── mvnw / mvnw.cmd                                # Maven Wrapper oficial (Apache Maven 3.9.9)
-├── pom.xml                                        # Spring Boot 4.1.2, Spring AI 2.0.3, Flyway, SpringDoc 3.2.0
+├── .env.example # Variáveis de ambiente documentadas (OPENAI_API_KEY, Postgres)
+├── compose.yml # PostgreSQL 17 Alpine com healthcheck e volume persistente
+├── Dockerfile # Build multi-stage (JDK 25 -> JRE 25 Alpine não-root)
+├── enunciado.md # Transcrição do desafio da DIO e resumo da solução
+├── mvnw / mvnw.cmd # Maven Wrapper oficial (Apache Maven 3.9.9)
+├── pom.xml # Spring Boot 4.1.2, Spring AI 2.0.3, Flyway, SpringDoc 3.2.0
 └── src
     ├── main
     │   ├── java/io/github/davigdomingues/falainteligente
     │   │   ├── FalaInteligenteApplication.java
-    │   │   ├── domain/                            # Núcleo 100% puro (sem Spring, JPA ou Spring AI)
-    │   │   │   ├── enums/                         # Category (13), TransactionType, TransactionSource, InteractionChannel/Status
-    │   │   │   ├── exception/                     # DomainValidation, ResourceNotFound, InvalidAudioFile, UnsupportedAudioFormat, AiProviderUnavailable
-    │   │   │   ├── model/                         # Records imutáveis: Transaction, TransactionId, AiInteractionAudit, FinancialSummary, CategoryBreakdown, MonthlyReport, AiMetricsSummary
-    │   │   │   └── port/                          # Contratos de saída: TransactionRepository, AiInteractionAuditRepository, SpeechToTextPort, TextToSpeechPort, FinancialAssistantPort
-    │   │   ├── application/                       # Orquestração de casos de uso e políticas de aplicação
-    │   │   │   ├── input/                         # CreateTransactionInput, TransactionFilter, AudioPayload
-    │   │   │   ├── output/                        # TransactionOutput, AssistantCommandOutput, AiInteractionAuditOutput
-    │   │   │   ├── service/                       # AudioFileValidator, AiAuditRecorder (REQUIRES_NEW), ToolInvocationContext
-    │   │   │   └── usecase/                       # Create/List/Get/DeleteTransaction, Summary, CategoryBreakdown, MonthlyReport, ProcessVoice/TextCommand, Audit/Metrics
-    │   │   └── infrastructure/                    # Adaptadores HTTP, Persistência JPA/Flyway e Spring AI 2.0
-    │   │       ├── config/                        # FalaInteligenteProperties (record), ClockConfig, OpenApiConfig, AiConfiguration
+    │   │   ├── domain/ # Núcleo 100% puro (sem Spring, JPA ou Spring AI)
+    │   │   │   ├── enums/ # Category (13), TransactionType, TransactionSource, InteractionChannel/Status
+    │   │   │   ├── exception/ # DomainValidation, ResourceNotFound, InvalidAudioFile, UnsupportedAudioFormat, AiProviderUnavailable
+    │   │   │   ├── model/ # Records imutáveis: Transaction, TransactionId, AiInteractionAudit, FinancialSummary, CategoryBreakdown, MonthlyReport, AiMetricsSummary
+    │   │   │   └── port/ # Contratos de saída: TransactionRepository, AiInteractionAuditRepository, SpeechToTextPort, TextToSpeechPort, FinancialAssistantPort
+    │   │   ├── application/ # Orquestração de casos de uso e políticas de aplicação
+    │   │   │   ├── input/ # CreateTransactionInput, TransactionFilter, AudioPayload
+    │   │   │   ├── output/ # TransactionOutput, AssistantCommandOutput, AiInteractionAuditOutput
+    │   │   │   ├── service/ # AudioFileValidator, AiAuditRecorder (REQUIRES_NEW), ToolInvocationContext
+    │   │   │   └── usecase/ # Create/List/Get/DeleteTransaction, Summary, CategoryBreakdown, MonthlyReport, ProcessVoice/TextCommand, Audit/Metrics
+    │   │   └── infrastructure/ # Adaptadores HTTP, Persistência JPA/Flyway e Spring AI 2.0
+    │   │       ├── config/ # FalaInteligenteProperties (record), ClockConfig, OpenApiConfig, AiConfiguration
     │   │       ├── ai/
-    │   │       │   ├── tool/                      # FinancialAssistantTools (6 métodos @Tool)
-    │   │       │   ├── adapter/                   # OpenAiConfigurationGuard, SpringAiSpeechToTextAdapter, SpringAiTextToSpeechAdapter, SpringAiFinancialAssistantAdapter
-    │   │       │   └── demo/                      # DemoSpeechToTextAdapter, DemoFinancialAssistantAdapter, DemoTextToSpeechAdapter (@Profile("demo"))
+    │   │       │   ├── tool/ # FinancialAssistantTools (6 métodos @Tool)
+    │   │       │   ├── adapter/ # OpenAiConfigurationGuard, SpringAiSpeechToTextAdapter, SpringAiTextToSpeechAdapter, SpringAiFinancialAssistantAdapter
+    │   │       │   └── demo/ # DemoSpeechToTextAdapter, DemoFinancialAssistantAdapter, DemoTextToSpeechAdapter (@Profile("demo"))
     │   │       ├── persistence/
-    │   │       │   ├── entity/                    # TransactionEntity, AiInteractionAuditEntity
-    │   │       │   └── repository/                # SpringData*Repository (JpaSpecificationExecutor) + Adapters
+    │   │       │   ├── entity/ # TransactionEntity, AiInteractionAuditEntity
+    │   │       │   └── repository/ # SpringData*Repository (JpaSpecificationExecutor) + Adapters
     │   │       └── http/
-    │   │           ├── controller/                # TransactionController, VoiceAssistantController, AuditController
-    │   │           ├── dto/                       # Records de Request (Bean Validation) e Response (inclusive ApiErrorResponse)
-    │   │           └── exception/                 # GlobalExceptionHandler (@RestControllerAdvice)
+    │   │           ├── controller/ # TransactionController, VoiceAssistantController, AuditController
+    │   │           ├── dto/ # Records de Request (Bean Validation) e Response (inclusive ApiErrorResponse)
+    │   │           └── exception/ # GlobalExceptionHandler (@RestControllerAdvice)
     │   └── resources/
-    │       ├── application.yml                    # Configuração padrão: H2 + Flyway + Spring AI 2.0 + SpringDoc + Actuator
-    │       ├── application-demo.yml               # Desativa modelos OpenAI para execução determinística offline
-    │       ├── application-docker.yml             # DataSource PostgreSQL 17 para ambiente containerizado
-    │       ├── prompts/system-message.st          # Prompt de sistema PT-BR otimizado para Tool Calling e TTS
-    │       └── db/migration/                      # Scripts Flyway ANSI SQL (V1 transactions, V2 ai_interaction_audit_logs)
+    │       ├── application.yml # Configuração padrão: H2 + Flyway + Spring AI 2.0 + SpringDoc + Actuator
+    │       ├── application-demo.yml # Desativa modelos OpenAI para execução determinística offline
+    │       ├── application-docker.yml # DataSource PostgreSQL 17 para ambiente containerizado
+    │       ├── prompts/system-message.st # Prompt de sistema PT-BR otimizado para Tool Calling e TTS
+    │       └── db/migration/ # Scripts Flyway ANSI SQL (V1 transactions, V2 ai_interaction_audit_logs)
     └── test/
         ├── java/io/github/davigdomingues/falainteligente
-        │   ├── domain/                            # Testes puros de invariantes e BigDecimal HALF_EVEN
-        │   ├── application/                       # Testes unitários de validação de áudio, use cases e fluxo de falhas
-        │   ├── infrastructure/ai/                 # Testes de FinancialAssistantTools e adaptadores Spring AI 2.0
-        │   ├── infrastructure/http/               # Testes de integração REST (@SpringBootTest + MockMvc + H2/Flyway + perfil demo)
-        │   └── OpenAiLiveIntegrationTest.java     # Teste condicional ao vivo (@EnabledIfEnvironmentVariable OPENAI_API_KEY)
+        │   ├── domain/ # Testes puros de invariantes e BigDecimal HALF_EVEN
+        │   ├── application/ # Testes unitários de validação de áudio, use cases e fluxo de falhas
+        │   ├── infrastructure/ai/ # Testes de FinancialAssistantTools e adaptadores Spring AI 2.0
+        │   ├── infrastructure/http/ # Testes de integração REST (@SpringBootTest + MockMvc + H2/Flyway + perfil demo)
+        │   └── OpenAiLiveIntegrationTest.java # Teste condicional ao vivo (@EnabledIfEnvironmentVariable OPENAI_API_KEY)
         └── resources/application-test.yml
 ```
 
